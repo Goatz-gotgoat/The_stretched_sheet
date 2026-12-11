@@ -1,0 +1,722 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The stretched sheet</title>
+<meta name= content="A visual, scrolling story of a mechanical conjecture: the world as a thin, extremely stretchable sheet whose tougher knots are matter. Illustrated slides and small interactive 3D sheets show stretching, buckling into 3D, attraction, shape effects and memory, ending with a glowing imagined scene where the sheet gathers into forms. Like an illustrated science explainer or scrollytelling feature.">
+<meta name=" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed awe bracketed around a calm, illustrated science story
+   IDEA a printed science exhibit: night-sky bookends (sheet as light) around beige exhibit panels (the slides)
+   PICTURE hero: a glowing dotted sheet stretching and doming; finale: the sheet gathering into forms
+   COLOR beige #f1ede4 ground, ink #1d2b3a, red #c8442f, teal #2f5d62, gold #e2b93b; night #05060c for hero and finale
+   TYPE Montserrat 800 headings (the slides' face) + Work Sans text
+   LAYOUT laptop: chapter text left, slide right, 3D sheet beneath full width; phone: text, slide, 3D stacked */
+:root{color-scheme:light;--bg:#f1ede4;--panel:#f7f4ec;--ink:#1d2b3a;--sub:#4a5560;--red:#c8442f;--teal:#2f5d62;--gold:#e2b93b;--line:#d6cfbc;--night:#05060c;--glow:#eef1f8;--gdim:#a3abc0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.night{background:var(--night);color:var(--glow);position:relative;overflow:hidden}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:end;padding-bottom:clamp(40px,8vh,96px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(40px,7.4vw,92px);max-width:11em;color:#fff}
+.hero p{max-width:34em;color:var(--gdim);font-size:clamp(17px,1.6vw,20px);margin:.9em 0 0}
+.hero a{color:var(--glow)}
+.cue{display:inline-block;margin-top:1.6em;color:var(--glow);text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;font-size:15px}
+/* premise */
+.premise{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.premise h2{font-size:clamp(30px,4vw,48px)}
+.premise p{margin:0 0 1em;max-width:36em}
+.roles{display:grid;gap:14px;margin:1.4em 0 0;padding:0;list-style:none}
+.premise{align-items:center}
+.ib svg{width:100%;height:auto;display:block}
+.ilg{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:15px;color:var(--sub)}
+.ilg li{display:flex;align-items:center;gap:10px}
+.ilg b{color:var(--ink);font-weight:600}
+.ib .ilg svg{width:44px;height:24px;flex:none}
+.mlg svg{width:44px;height:24px;flex:none}
+.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:center}
+.twin .lab{margin-top:0;grid-template-columns:minmax(0,1fr)}
+.twin .ctl{border-left:0;border-top:1px solid var(--line)}
+.twin .view{height:clamp(260px,30vw,340px)}
+.nine .ns{transition:opacity .8s ease}
+.nine .seg button{flex:1 1 45%}
+#ncap{margin:0;font-size:15px;color:var(--sub);min-height:7.5em}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:clamp(32px,5vw,64px)}
+.notes>div{border-top:3px solid var(--ink);padding:18px 0}
+.notes b{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:20px;display:block}
+.notes p{margin:.4em 0 0;color:var(--sub);font-size:16px}
+.why{margin:1.2em 0 0;border-left:4px solid var(--ink);padding:4px 0 4px 16px;font-size:16px;color:var(--sub);max-width:36em}
+.why b{color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-weight:800}
+.roles li{display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.roles li:last-child{border-bottom:1px solid var(--line)}
+.roles i{width:14px;height:14px;border-radius:50%;margin-top:.45em}
+.roles b{font-family:Montserrat,system-ui,sans-serif;font-weight:800;display:block;font-size:18px}
+/* hypothesis */
+.hyp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hyp h2{font-size:clamp(32px,4.6vw,56px)}
+.hyp p{margin:0 0 1em;max-width:36em}
+.hyp .kin{border-left:4px solid var(--gold);padding:4px 0 4px 16px;font-size:16px;color:var(--sub)}
+.hyp .kin b{color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-weight:800}
+.hyp .big1{font-size:clamp(19px,1.8vw,22px);font-weight:500;color:var(--ink);margin-top:.8em}
+.steps3{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps3 li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.steps3 li:last-child{border-bottom:1px solid var(--line)}
+.steps3 svg{width:100%;height:auto;display:block}
+.steps3 b{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:18px;display:block}
+.steps3 span{font-size:15px;color:var(--sub)}
+@media(max-width:600px){.steps3 li{grid-template-columns:130px minmax(0,1fr);gap:12px}.steps3 b{font-size:17px}}
+/* balloon */
+#balloon{padding-bottom:0}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bal h2{font-size:clamp(32px,4.6vw,56px)}
+.bal p{margin:0 0 1em;max-width:34em}
+.key{list-style:none;padding:0;margin:1.4em 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:500}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:14px;height:14px;border-radius:50%}
+.key i.w{border-radius:0;height:3px;width:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px)}
+.balfig{display:flex;flex-direction:column;align-items:center;gap:14px}
+#bsvg{width:100%;max-width:440px;height:auto;display:block}
+#bsvg .st{transition:opacity 1.2s ease}
+#bsvg .bod{transition:transform 1.6s cubic-bezier(.6,0,.3,1);transform-origin:200px 230px}
+.balseg{width:100%;max-width:380px}
+/* chapters */
+.ch{border-top:1px solid var(--line)}
+.ch-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ch h2{font-size:clamp(30px,4.2vw,50px);max-width:11em}
+.ch .lead{margin:.8em 0 0;max-width:30em;color:var(--sub)}
+.ch .lead strong{color:var(--ink);font-weight:600}
+.k{display:inline-block;padding:0 .35em;border-radius:4px;color:#fff;font-weight:600;font-size:.92em}
+.k.r{background:var(--red)}.k.t{background:var(--teal)}
+figure{margin:0}
+.slide{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#ebe5d6;box-shadow:0 1px 0 var(--line);cursor:zoom-in;border:0;padding:0}
+.slide img{width:100%;height:100%;display:block;border-radius:6px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gal::-webkit-scrollbar{display:none}
+.gal>*{flex:0 0 100%;scroll-snap-align:start}
+.galnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--sub)}
+.galnav button{font:inherit;background:transparent;border:1px solid var(--ink);color:var(--ink);border-radius:999px;width:44px;height:44px;cursor:pointer}
+.galnav button:hover{background:#ebe5d6}
+.pic{width:100%;max-width:560px;height:auto;display:block;margin-inline:auto;font-family:"Work Sans",system-ui,sans-serif}
+/* squeeze and stretch */
+.sq{margin-top:clamp(24px,4vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.sq svg{width:100%;height:auto;display:block;font-family:"Work Sans",system-ui,sans-serif}
+.sqc{padding:20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.sqc .seg button{flex:1 1 30%}
+.sqr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sqr .play{flex:0 0 auto;min-width:96px}
+.sqbar{height:12px;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.sqbar i{display:block;height:100%;width:0;background:var(--red)}
+.sqgl{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:6px}
+.sqgl span{color:var(--red)}
+.sqgt{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.sqgn{font-size:13px;color:var(--sub);margin-top:6px}
+.sqo{font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.sq{grid-template-columns:minmax(0,1fr)}.sqc{border-left:0;border-top:1px solid var(--line)}}
+/* 3D lab */
+.lab{margin-top:clamp(24px,4vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.view{position:relative;height:clamp(300px,42vw,460px);touch-action:pan-y;cursor:grab}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:15px}
+.ctl{padding:20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.ctl h3{font-size:17px}
+.ctl p{margin:0;font-size:15px;color:var(--sub)}
+.ctl label{font-weight:600;font-size:15px;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.play{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer;border-radius:4px;flex:1}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.read{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);padding:6px 10px;font-size:13px;border-radius:4px}
+.chip b{display:block;font-family:Montserrat,system-ui,sans-serif;font-size:17px;white-space:nowrap}
+.tip{font-size:13px;color:var(--sub)}
+/* open questions */
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 32px;margin-top:clamp(24px,4vw,40px);padding:0;list-style:none}
+.open li{padding:18px 0;border-top:2px solid var(--ink)}
+.open b{font-family:Montserrat,system-ui,sans-serif;font-weight:800;display:block;font-size:18px;margin-bottom:4px}
+.open span{color:var(--sub);font-size:16px}.holo{margin:clamp(28px,4vw,48px) 0 0;max-width:38em;font-size:clamp(19px,1.9vw,23px);font-weight:500;line-height:1.5}.holo b{font-family:Montserrat,system-ui,sans-serif;font-weight:800;display:block;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em;margin-bottom:.3em}.open .cand{display:block;margin-top:10px;color:var(--ink)}.open .cand strong{font-weight:600}
+/* holorheph */
+.holo-end{min-height:92svh;display:grid;align-items:center}
+.holo-end svg{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.4}
+.holo-end::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,12,.85),rgba(5,6,12,.35) 60%,transparent);pointer-events:none}
+@media(min-width:901px){.holo-end svg{left:30%;width:70%}}
+.holo-end .wrap{position:relative;z-index:1;width:100%}
+.holo-end .eyebrow{font-family:Montserrat,system-ui,sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--gold);margin:0 0 .8em}
+.holo-end h2{font-size:clamp(38px,6.4vw,80px);color:#fff;max-width:12em}
+.holo-end p{max-width:34em;color:var(--gdim);font-size:clamp(17px,1.6vw,20px);margin:1em 0 0}
+.holo-end .last{color:#fff;font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:clamp(24px,3vw,36px);letter-spacing:-.02em;line-height:1.2;margin-top:1.4em}
+.holo-end .riddle{color:var(--gold);font-weight:500;margin-top:1.8em}
+/* finale */
+.fin{min-height:100svh;padding:0}
+.fin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.fin .top{position:relative;pointer-events:none;padding:calc(env(safe-area-inset-top,0px) + clamp(40px,7vw,80px)) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.fin h2{font-size:clamp(34px,5.6vw,68px);color:#fff;max-width:10em}
+#cap{margin:.6em 0 0;color:var(--gdim);font-size:18px;max-width:30em;min-height:3.2em;transition:opacity .5s}
+#hint{margin:.2em 0 0;color:#7d869c;font-size:14px;max-width:30em;opacity:0;transition:opacity 1.5s}
+.fin .bot{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(5vw,16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(5,6,12,.85) 45%)}
+.fin .row{display:flex;gap:8px;flex-wrap:wrap;padding-top:16px}
+.fin button{font:inherit;font-size:15px;color:var(--glow);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.fin button:hover{background:rgba(255,255,255,.12)}
+.fin button[aria-pressed=true]{background:var(--glow);color:var(--night);border-color:var(--glow)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* footer */
+footer{background:var(--night);color:var(--gdim);font-size:15px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{color:var(--glow)}
+.fine{font-size:12px;color:#6b7286;margin:20px 0 0;text-align:center;width:100%}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,14,20,.94);z-index:10;display:flex;flex-direction:column}
+#lb .bar{display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px 16px}
+#lb .bar button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+#lb .sc{flex:1;overflow:auto;display:grid;place-items:center;padding:0 12px 24px}
+#lb img{width:min(1600px,100%);height:auto;display:block}
+#lb.zoom img{width:1600px;max-width:none}
+@media(max-width:900px){.ch-grid,.premise,.bal,.hyp{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){.view{height:320px}#lb img{width:1100px;max-width:none}#lb.zoom img{width:1700px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<!-- HERO -->
+<header class="band night hero">
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>What if the world were a stretched sheet?</h1>
+    <p>A conjecture by George Wanjau: reality is a two-dimensional fabric, and the third dimension we see is produced by stresses within it.</p>
+    <p style="font-size:14px;margin-top:.6em"><a href="https://orcid.org/0009-0008-6207-5020" rel="author">ORCID 0009-0008-6207-5020</a></p>
+    <a class="cue" href="#hypothesis">Begin ↓</a>
+  </div>
+</header>
+
+<!-- HYPOTHESIS -->
+<section class="band" id="hypothesis">
+  <div class="wrap hyp">
+    <div>
+      <h2>The hypothesis</h2>
+      <p class="big1">Reality is fundamentally two-dimensional. Everything that exists, space and matter alike, belongs to a single thin fabric with length and width and no depth of its own.</p>
+      <p>That fabric is under stress. The conjecture proposes that it is being stretched in one direction near the horizon of a supermassive black hole. A stretched sheet with uneven stiffness cannot stay perfectly flat: where it resists the pull, it wrinkles, buckles and folds out of its own plane.</p>
+      <p class="kin"><b>In good company.</b> The thought that our universe sits on a black hole&rsquo;s event horizon has serious advocates. In 2014, physicists Niayesh Afshordi, Robert Mann and Razieh Pourhasan of the Perimeter Institute proposed, in a <i>Scientific American</i> cover story, that our three-dimensional universe is a membrane wrapped around the event horizon of a black hole in a four-dimensional parent universe. Physicist Lee Smolin has argued that every black hole may give birth to a new universe, and Nikodem Pop&#322;awski that ours formed inside one.</p>
+      <p>Those folds are what we experience as the third dimension. Depth, volume and solid objects are the shape a stressed two-dimensional fabric takes, the way a crumpled sheet of paper becomes a ball while remaining, at every point, a sheet.</p>
+      <p>The rest of this page builds the idea step by step, starting with something familiar.</p>
+    </div>
+    <ol class="steps3" id="steps3"></ol>
+  </div>
+</section>
+
+<!-- BALLOON -->
+<section class="band" id="balloon">
+  <div class="wrap bal">
+    <div>
+      <h2>Start with a balloon</h2>
+      <p style="margin-top:.8em">Blow up a balloon and leave it for a few days. When you come back, it has gone soft and is covered in fine wrinkles, and however you stretch it, they never quite straighten out. The rubber has crept: held under strain, a viscoelastic material slowly resets its own rest shape.</p>
+      <p>Now picture it covered in polka dots, and make the dots out of a tougher skin than the rubber around them. When the balloon swells, the rubber thins and gives way while the dots hold their shape. When it relaxes, the wrinkles crowd around the dots, and some of them stay for good.</p>
+      <p>That balloon is the whole idea in miniature. The rubber is the fabric of the universe, and the dots are its constituents, the bits that make up matter. The wrinkles that stay are the pockets and valleys this page is about.</p>
+      <ul class="key">
+        <li><i style="background:var(--teal)"></i>Rubber: the stretchable fabric</li>
+        <li><i style="background:var(--red)"></i>Dots: the tougher constituents</li>
+        <li><i class="w"></i>Wrinkles that stay: lasting structure</li>
+      </ul>
+    </div>
+    <figure class="balfig">
+      <svg id="bsvg" viewBox="0 0 400 470" role="img" aria-label="A polka-dotted balloon, freshly blown and smooth, then a few days later, softer and wrinkled around its dots"></svg>
+      <div class="seg balseg" id="bseg"><button data-v="0" aria-pressed="true">Freshly blown</button><button data-v="1" aria-pressed="false">A few days later</button></div>
+    </figure>
+  </div>
+</section>
+
+<!-- PREMISE -->
+<section class="band" id="premise">
+  <div class="wrap premise">
+    <div>
+      <h2>The idea in one breath</h2>
+      <p style="margin-top:.8em">The conjecture models reality as a two-dimensional, highly extensible elastic substrate held under sustained uniaxial tension near the horizon of a supermassive black hole. Matter consists of regions of that same substrate with a lower tolerance for deformation.</p>
+      <p>Under load, the stiffness mismatch between the compliant substrate and its stiffer inclusions becomes elastically unstable, and the minimum-energy configuration leaves the plane. Out-of-plane structure, and with it an effective third dimension, emerges from the tension itself.</p>
+    <ul class="roles">
+      <li><i style="background:var(--teal)"></i><div><b>Accommodation</b>Extensional compliance: the substrate yields along the pull and makes room. Proposed as the analog of dark energy.</div></li>
+      <li><i style="background:var(--red)"></i><div><b>Consolidation</b>The lateral contraction and densification that accompany extension. Proposed as the analog of dark matter.</div></li>
+      <li><i style="background:var(--gold)"></i><div><b>Attraction</b>An effective interaction arising from the interplay of the two, reinforced by an external perpendicular pull from the parent black hole. Proposed as the analog of gravity.</div></li>
+    </ul>
+    <p class="why"><b>Why no particle has been found.</b> The conjecture also offers a reason dark matter and dark energy have resisted detection as particles: here they are dynamic forces within the fabric, the way it gives and the way it gathers, rather than substances moving through it.</p>
+    </div>
+    <figure class="ib"><svg id="isvg" viewBox="0 0 480 345" role="img" aria-label="A sheet dotted with ovals, stretched sideways as arrows stream across it; the sheet thins and the ovals hold their shape"></svg><ul class="ilg"><li><svg viewBox="0 0 44 24" aria-hidden="true"><rect width="44" height="24" rx="4" fill="#2f5d62"/><path d="M9 12H35M28 7L35 12L28 17" stroke="#e9f2f2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Accommodation</b>: the sheet stretching along the pull</span></li><li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M14 2V10M10 6.5L14 10L18 6.5M14 22V14M10 17.5L14 14L18 17.5M28 2V10M24 6.5L28 10L32 6.5M28 22V14M24 17.5L28 14L32 17.5" stroke="#c8442f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Consolidation</b>: the sheet squeezed in from the sides</span></li><li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 12H40M31 6L40 12L31 18" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The pull</b>: toward the black hole&rsquo;s event horizon</span></li><li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M9 3L15 20M10.5 16L15 20L16.5 14.5M35 3L29 20M27.5 14.5L29 20L33.5 16" stroke="#e2b93b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Attraction</b>: the constituents drawn toward one another</span></li></ul></figure>
+  </div>
+  <div class="wrap notes">
+    <div><b>Classical mechanics, computed</b><p>The results on this page were computed, using Hooke&rsquo;s law: the classical law of elasticity, which says a material pushes back in proportion to how far it is stretched. It is the everyday workhorse of engineering, used to design springs, bridges, aircraft wings and building frames, and to describe rubber, fabric and living tissue.</p></div>
+    <div><b>Not quantum mechanics</b><p>The holographic principle, which grew out of black-hole thermodynamics and quantum gravity, holds that the information in a volume is encoded on its two-dimensional boundary. This conjecture points in the same direction, a 2D substrate beneath a 3D world, by a different calculation: classical elasticity, with depth arising from mechanical buckling.</p></div>
+  </div>
+</section>
+
+<main id="chapters"></main>
+
+<!-- FINALE -->
+<section class="band night fin" id="world">
+  <canvas id="fin" aria-label="Animated point cloud: the sheet gathering into forms"></canvas>
+  <div class="top">
+    <h2>The sheet becomes a world</h2>
+    <p id="cap">A flat, stretchable sheet with tougher knots woven in.</p>
+    <p id="hint">The sheet unfolds, giving way to make room. It folds in, gathering itself into what it has become.</p>
+  </div>
+  <div class="bot">
+    <div class="row" id="shapes"></div>
+    <div class="row">
+      <button id="replay">Replay from the sheet</button>
+      <button id="cut" aria-pressed="false">Cut it open</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOLORHEPH -->
+<section class="band night holo-end" id="holorheph">
+  <svg id="hsvg" viewBox="-200 -200 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="eyebrow">The holorheph</p>
+    <h2>Wave and particle, intertwined</h2>
+    <p>A wink to physics&rsquo; most famous puzzle. Quantum mechanics says matter acts sometimes like a wave and sometimes like a particle. David Bohm, building on Louis de Broglie, offered a less traveled reading: a real particle carried along by a real wave, the two working as a pair. The stretched sheet tells a similar story in its own terms. The knot is the particle-like part, the stretch rippling around it is the wave-like part, and each shapes the other. We are neither one nor the other, but both, woven together.</p>
+    <p>And solid things? They really are solid. They are also real in the way a hologram is real, and just as much. Perhaps we rank solid things as more real simply because they are what we are made of.</p>
+    <p>The holorheph is a playful name for that thought, built as a twist on &ldquo;hologram.&rdquo; Both words begin with <i>holo-</i>, from the Greek <i>holos</i>, &ldquo;whole.&rdquo; A holo<i>gram</i> ends in <i>gramma</i>, &ldquo;something written&rdquo;: the whole, written onto a surface and seen from outside. The holo<i>rheph</i> takes its ending from <i>rheo</i>, &ldquo;to flow,&rdquo; as in rheology, the science of how materials stretch and flow: the whole, lived from inside as a fabric that keeps flowing and holding together.</p><p>So the two are sides of the same coin, the twin faces of Janus. The holographic principle looks at reality from one face and sees a projection from a surface. The holorheph looks from the other and sees the stretched fabric that sustains it. It is offered as a fresh way of seeing what already exists.</p>
+    <p class="riddle">A riddle to end on. If we live in a hologram that feels solid, our world is hollow at heart, and still it holds our weight. A hologram looks ghostly to us from outside. From inside, it might feel every bit as firm.</p>
+    <p class="last">So if our hollow world feels solid from within, how solid is a hologram to whoever lives inside it?</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p style="margin:0;max-width:40em"><b style="color:var(--glow)">Read the full paper.</b> The methods and every computed result are openly available on Zenodo at <a href="https://doi.org/10.5281/zenodo.25086695">doi.org/10.5281/zenodo.25086695</a>. You can also paste the DOI, 10.5281/zenodo.25086695, into any search engine, or into a reference manager such as Zotero to save the citation in one step.</p>
+    <p class="fine">The final scene is imagined, not simulated. Rendered with AI tool assistance.<br>&copy; 2026 George Wanjau. Licensed under <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>: free to share with attribution, without modification.</p>
+  </div>
+</footer>
+
+
+<script>
+{
+// ---------- chapters ----------
+const CH=[
+ {id:'knots',h:'A sheet with tougher knots',p:'The substrate is modeled as an elastic network of nodes joined by axial and diagonal springs. Constituents are patches of the same network with stiffer bonds and a <strong>lower strain tolerance</strong>, so matter and medium differ in degree, within one continuous material.',pic:'net'},
+ {id:'pull',h:'Pull one way, it tightens the other',p:'Extension along one axis drives contraction along the other: the <strong>Poisson effect</strong>, familiar from any rubber band. In the conjecture’s terms, extension along the pull (<span class="k t">accommodation</span>) produces lateral densification (<span class="k r">consolidation</span>), two faces of a single deformation.',sq:'square'},
+ {id:'depth',h:'Flat becomes 3D',p:'As the sheet stretches, the tougher knots resist, and squeezing builds up around each one. Stretch just <strong>0.9 to 9.7%</strong> past what a knot can tolerate, and lying flat is no longer the easiest option: the sheet <strong>pops up out of its plane</strong>, the way a ruler bows when you push its ends together. A plain sheet with no knots, stretched just as far, stays flat. The knots are what create the third dimension.',pic:'depth',lab:'buck'},
+ {id:'pairs',h:'Neighbors feel each other',p:'Two inclusions interact through the strain fields they imprint on the substrate. The interaction energy depends on orientation relative to the pull: an energetic cost for pairs aligned with it, an energetic advantage for pairs across it, decaying roughly as <strong>1/r²</strong> in line with Eshelby’s inclusion theory. Buckling adds a further transverse attraction. In other words, two knots lined up along the pull push each other away, while two knots side by side across it are drawn together. The effect fades quickly with distance: double the gap and it drops to about a quarter. Once the sheet bulges out of its plane, the draw between side-by-side knots grows stronger still.',pic:'pairs',lab:'pair'},
+ {id:'many',h:'The whole is more than its parts',p:'Crowding stiffens the sheet. With three knots, moving them closer, from a spacing of 5 to 3, made the sheet bend out of its plane <strong>about 14% less</strong> while releasing more of its stored stress. Crowding also creates something that no single knot, and no pair, has on its own. The nine-knot example below shows how that was measured.',pic:'many',nine:true},
+ {id:'shape',h:'Shape matters',p:'Geometry governs how strain is distributed. Regular polygons with more sides shield their interiors better, with diminishing returns per added side. Hierarchy amplifies the effect: a <strong>triangle nested in a hexagon nested in a square</strong> carried the lowest core strain of the designs tested.',pic:'nest',twin:'nest',sq:'hexagon'},
+ {id:'memory',h:'What stays behind',p:'A purely elastic sheet is conservative and path-independent: unloaded, it returns to flat. Permanent structure requires irreversibility. When bonds <strong>yield</strong>, resetting their rest length past a threshold, residual pockets survive unloading and keep interacting with one another. Memory is the signature of plastic, dissipative behavior.',pic:'memory',lab:'pers'},
+ {id:'big',h:'The big picture',p:'Yielding also moderates energy growth: doubling the strain raised the stored energy density by a factor of <strong>1.37</strong>, against 5.5 for the elastic sheet, approaching the near-constant density expected of dark energy. With an external perpendicular pull and biaxial tension, the pair interaction becomes nearly isotropic: a first, conditional analog of gravity. In other words, a sheet that gives way permanently stores energy at a far steadier rate, much as dark energy seems to, and when something outside pulls on it, its knots draw together from every direction, much as gravity does.',pic:'big'}
+];
+const T={
+ cons:{t:'Stretch one way, tighten the other',d:'The red patch is printed flat on the sheet. Stretch it and it becomes an oval, squeezed across.'},
+ buck:{t:'The flat patch rises into 3D',d:'Past the threshold, the patch pops up into a dome and drags the sheet around it.'},
+ pair:{t:'Orientation decides the cost',d:'Along the stretch, the domes stay apart. Across it, they lean together and fuse into one ridge.'},
+ nest:{t:'Strain by region, inside to outside',d:'The triangle–hexagon–square design on its own. Each ring is one region, core to outside; taller means more strain.'},
+ pers:{t:'Elastic springs back, yielding keeps a pocket',d:'Watch the load cycle. Elastic: the dome melts flat. With yielding: a bump stays after the load is gone.'}
+};
+// ---------- simple pictures ----------
+const TE='#2f5d62',RE='#c8442f',IN='#1d2b3a',GO='#e2b93b';
+const ar=(x1,y1,x2,y2,c,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return `<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.5)).toFixed(1)} ${(y2-h*Math.sin(a-.5)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.5)).toFixed(1)} ${(y2-h*Math.sin(a+.5)).toFixed(1)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;};
+const tx=(x,y,s,c=IN,a='start')=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" font-size="20" font-weight="600">${s}</text>`;
+const poly=(cx,cy,R,n,a0)=>[...Array(n)].map((_,i)=>{const a=a0+i*2*Math.PI/n;return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1);}).join(' ');
+const PIC={
+ net:()=>{let s='';const X=i=>100+i*56,Y=j=>50+j*50,hot=(i,j)=>i>=3&&i<=4&&j>=2&&j<=2;
+  for(let i=0;i<6;i++)for(let j=0;j<5;j++){const r=(i===3||i===4)&&(j===2||j===3)&&false;
+   if(i<5){const h=i===3&&(j===2||j===3);s+=`<line x1="${X(i)}" y1="${Y(j)}" x2="${X(i+1)}" y2="${Y(j)}" stroke="${h?RE:TE}" stroke-width="${h?4:2}"/>`;}
+   if(j<4){const h=(i===3||i===4)&&j===2;s+=`<line x1="${X(i)}" y1="${Y(j)}" x2="${X(i)}" y2="${Y(j+1)}" stroke="${h?RE:TE}" stroke-width="${h?4:2}"/>`;}
+   if(i<5&&j<4){const h=i===3&&j===2;const c=h?RE:TE,w=h?3:1.2,o=h?1:.55;s+=`<line x1="${X(i)}" y1="${Y(j)}" x2="${X(i+1)}" y2="${Y(j+1)}" stroke="${c}" stroke-width="${w}" opacity="${o}"/><line x1="${X(i+1)}" y1="${Y(j)}" x2="${X(i)}" y2="${Y(j+1)}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;}}
+  for(let i=0;i<6;i++)for(let j=0;j<5;j++){const h=(i===3||i===4)&&(j===2||j===3);s+=`<circle cx="${X(i)}" cy="${Y(j)}" r="${h?7:5}" fill="${h?RE:IN}"/>`;}
+  return s+ar(80,150,30,150,IN)+ar(400,150,450,150,IN)+tx(296,290,'a tough knot',RE,'middle');},
+ depth:()=>tx(40,40,'Flat')+`<line x1="40" y1="80" x2="440" y2="80" stroke="${TE}" stroke-width="9" stroke-linecap="round"/><circle cx="240" cy="80" r="20" fill="${RE}"/>`+
+  tx(40,160,'Stretched')+`<path d="M40 250C100 286 140 288 180 260S220 176 240 176S280 232 300 260S380 286 440 250" fill="none" stroke="${TE}" stroke-width="9" stroke-linecap="round"/><circle cx="240" cy="176" r="20" fill="${RE}"/>`+ar(410,232,410,170,IN)+tx(400,160,'up',IN,'end'),
+ pairs:(s=0)=>{const d=+(14*s).toFixed(1);return tx(110,40,'Along the stretch',IN,'middle')+tx(370,40,'Across it',IN,'middle')+`<line x1="240" y1="20" x2="240" y2="230" stroke="#d6cfbc" stroke-width="2"/>`+
+  `<circle cx="${80-d}" cy="140" r="22" fill="${RE}"/><circle cx="${140+d}" cy="140" r="22" fill="${RE}"/>`+ar(54-d,140,22-d,140,RE)+ar(166+d,140,198+d,140,RE)+tx(110,210,'push apart',RE,'middle')+
+  `<circle cx="370" cy="${88+d}" r="22" fill="${TE}"/><circle cx="370" cy="${172-d}" r="22" fill="${TE}"/>`+ar(406,88,406,122,TE)+ar(406,172,406,138,TE)+tx(370,224,'draw together',TE,'middle')+
+  ar(150,268,40,268,'#8a949c',2)+ar(330,268,440,268,'#8a949c',2)+tx(240,275,'stretch','#5a636d','middle');},
+ many:(s=1)=>{const k=1.22-.6*s,w=(.62/k)**2,f=.12+.88*s,P=[[240,56],[120,226],[360,226]].map(([x,y])=>[+(240+(x-240)*k).toFixed(1),+(169+(y-169)*k).toFixed(1)]);return `<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#e6dccb" fill-opacity="${f.toFixed(2)}" stroke="${IN}" stroke-width="${(.8+9*w**1.5).toFixed(2)}" stroke-linejoin="round" stroke-opacity="${(.2+.8*w).toFixed(2)}"/><circle cx="${P[0][0]}" cy="${P[0][1]}" r="28" fill="${RE}"/><circle cx="${P[1][0]}" cy="${P[1][1]}" r="28" fill="${GO}"/><circle cx="${P[2][0]}" cy="${P[2][1]}" r="28" fill="${TE}"/><g opacity="${f.toFixed(2)}">`+tx(240,174,'together',IN,'middle')+'</g>';},
+ nest:()=>`<rect x="120" y="30" width="240" height="240" fill="${TE}" rx="4"/><polygon points="${poly(240,150,108,6,0)}" fill="${RE}"/><polygon points="${poly(240,156,62,3,-Math.PI/2)}" fill="#f1ede4"/>`,
+ memory:()=>{const row=(y,h,c,l)=>tx(40,y-56,l)+`<path d="M40 ${y}C150 ${y} 170 ${y-h} 240 ${y-h}S330 ${y} 440 ${y}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+  return row(96,46,TE,'Pulled')+row(186,0,TE,'Let go, elastic')+row(280,28,RE,'Let go, with yielding');},
+ big:(s=1)=>{const D=12+30*s,d=+(12*s).toFixed(1),c1=180+d,c2=300-d,Y=x=>230+D*(Math.exp(-(((x-c1)/34)**2))+Math.exp(-(((x-c2)/34)**2)));let p='';for(let x=30;x<=450;x+=6)p+=(x>30?'L':'M')+x+' '+Y(x).toFixed(1);
+  const k1=+(Y(c1)-12).toFixed(1),k2=+(Y(c2)-12).toFixed(1);
+  return `<path d="${p}" fill="none" stroke="${TE}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${c1}" cy="${k1}" r="18" fill="${RE}"/><circle cx="${c2}" cy="${k2}" r="18" fill="${RE}"/>`+
+  ar(c1,110,c1,+(k1-34).toFixed(1),GO,4)+ar(c2,110,c2,+(k2-34).toFixed(1),GO,4)+tx(240,46,'outside pull',IN,'middle')+tx(240,76,'from the parent black hole','#5a636d','middle')+`<g opacity="${(.35+.65*s).toFixed(2)}">`+ar(+(c1+26).toFixed(1),+(k1-58).toFixed(1),+(c1+48).toFixed(1),+(k1-58).toFixed(1),RE)+ar(+(c2-26).toFixed(1),+(k2-58).toFixed(1),+(c2-48).toFixed(1),+(k2-58).toFixed(1),RE)+'</g>';}
+};
+const ALT={net:'A net of springs with one tougher red knot',depth:'A flat line with a red knot, then the same line stretched with the knot pushed up into a bump',pairs:'Two knots along the stretch push apart; two knots across it draw together',many:'Three knots at the corners of a shaded triangle; as they separate, the linking lines thin and the shaded middle fades',nest:'A triangle inside a hexagon inside a square',memory:'Pulled: a bump. Let go, elastic: flat. Let go, with yielding: a smaller bump stays',big:'Two knots sitting in dips on the sheet, pulled from above, drawn together'};
+const fig=k=>`<svg class="pic" viewBox="0 0 480 300" role="img" aria-label="${ALT[k]}">${PIC[k]()}</svg>`;
+const SQS=[['triangle',3],['square',4],['pentagon',5],['hexagon',6],['octagon',8],['circle',64]];
+const sqHtml=d=>`<div class="sq" data-shape="${d}"><svg viewBox="0 0 480 320" role="img" aria-label="A shape stretched sideways and thinning top to bottom, on a loop"></svg><div class="sqc"><div class="seg">${SQS.map(([n])=>`<button data-n="${n}" aria-pressed="${n===d}">${n[0].toUpperCase()+n.slice(1)}</button>`).join('')}</div><div class="sqg"><div class="sqgl">Stress in the shape <span class="sqgv">none</span></div><div class="sqbar"><i></i></div><div class="sqgt"><span>none</span><span>high</span></div><div class="sqgn">Fewer sides carry more stress at the same stretch; each added side helps less. Relative and illustrative: the ordering follows the polygon results, the exact sizes were not computed per shape.</div></div><div class="sqr"><button class="play sqp">Pause</button><span class="sqo"></span></div></div></div>`;
+const NINE=`<div class="sq nine"><svg id="nsvg" viewBox="0 0 480 320" role="img" aria-label="Nine knots in a grid: first one knot with its ring of stress, then nine rings added up, then the real pattern with shared bands linking the knots, then the difference, the part that belongs only to the group"></svg><div class="sqc"><h3>Nine knots: the part that belongs to the group</h3><div class="seg" id="nseg"><button data-v="0" aria-pressed="true">1. One knot</button><button data-v="1" aria-pressed="false">2. Added up</button><button data-v="2" aria-pressed="false">3. Together</button><button data-v="3" aria-pressed="false">4. The difference</button></div><p id="ncap"></p></div></div>`;
+const labHtml=m=>`<div class="lab" data-mode="${m}"><div class="view"><div class="wait">Loading 3D…</div></div><div class="ctl"><h3>${T[m].t}</h3><p>${T[m].d}</p>${m==='nest'?'':`<label>Stretch <span class="sv">0%</span></label><input type="range" class="s" min="0" max="1" step="0.005" value="0" aria-label="Stretch">`}${m==='pers'?'<div class="seg" data-k="mode"><button data-v="elastic" aria-pressed="true">Elastic</button><button data-v="yield" aria-pressed="false">With yielding</button></div>':''}${m==='pair'?'<div class="seg" data-k="orient"><button data-v="long" aria-pressed="true">Along</button><button data-v="tra" aria-pressed="false">Across</button></div><div class="seg" data-k="sep"><button data-v="4" aria-pressed="true">Gap 4</button><button data-v="6" aria-pressed="false">Gap 6</button><button data-v="8" aria-pressed="false">Gap 8</button></div>':''}<div class="read"></div><span class="tip">Drag sideways to turn it.${m==='nest'?'':' Drag the slider to take over.'}</span></div></div>`;
+document.getElementById('chapters').innerHTML=CH.map(c=>`<section class="band ch" id="${c.id}"><div class="wrap">${c.pic?`<div class="ch-grid"><div><h2>${c.h}</h2><p class="lead">${c.p}</p></div><figure>${c.twin?`<div class="twin">${fig(c.pic)}${labHtml(c.twin)}</div>`:fig(c.pic)}</figure></div>`:`<h2>${c.h}</h2><p class="lead">${c.p}</p>`}${c.nine?NINE:''}${c.sq?sqHtml(c.sq):''}${c.lab?labHtml(c.lab):''}</div></section>`).join('');
+
+
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=Math.random,TAU=Math.PI*2;
+
+// ---------- pairs: knots pushing apart / drawing together ----------
+{const sv=document.querySelector('#pairs .pic');let vis=false;
+ function tick(now){if(!vis)return;sv.innerHTML=PIC.pairs(.5-.5*Math.cos(now/1000*1.2));requestAnimationFrame(tick);}
+ if(sv&&!reduce)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(tick);}vis=v;}).observe(sv);}
+
+// ---------- many: shaded part appears only when all three gather ----------
+{const sv=document.querySelector('#many .pic');let vis=false;
+ if(sv)sv.insertAdjacentHTML('afterend','<ul class="ilg mlg"><li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M3 12H22" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/><path d="M26 12H41" stroke="#1d2b3a" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg><span><b>Lines</b>: how stiff the link is, thick and harder to bend when close, thin and easier when far</span></li><li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M22 3L40 21H4Z" fill="#e6dccb" stroke="#1d2b3a" stroke-width="1.5" stroke-linejoin="round"/></svg><span><b>Shaded middle</b>: the shared part, fading as the knots move apart</span></li></ul>');
+ function tick(now){if(!vis)return;sv.innerHTML=PIC.many(.5-.5*Math.cos(now/1000*1.1));requestAnimationFrame(tick);}
+ if(sv&&!reduce)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(tick);}vis=v;}).observe(sv);}
+
+// ---------- big: outside pull deepens dips, knots draw together ----------
+{const sv=document.querySelector('#big .pic');let vis=false;
+ function tick(now){if(!vis)return;sv.innerHTML=PIC.big(.5-.5*Math.cos(now/1000*1.1));requestAnimationFrame(tick);}
+ if(sv&&!reduce)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(tick);}vis=v;}).observe(sv);}
+
+// ---------- nine knots: added up vs together ----------
+{const sv=document.getElementById('nsvg');if(sv){const cap=document.getElementById('ncap'),seg=document.getElementById('nseg');
+ const K=[];for(const y of [70,160,250])for(const x of [150,240,330])K.push([x,y]);
+ const rings=(x,y,o=1)=>[30,44,58].map((r,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#2f5d62" stroke-width="2" opacity="${([.55,.35,.2][i]*o).toFixed(2)}"/>`).join('');
+ let bands='';for(let i=0;i<9;i++){const [x,y]=K[i];if(i%3<2){const [a,b]=K[i+1];bands+=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`;}if(i<6){const [a,b]=K[i+3];bands+=`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`;}}
+ let cells='';for(const x of [195,285])for(const y of [115,205])cells+=`<rect x="${x-28}" y="${y-28}" width="56" height="56" rx="16"/>`;
+ const dots=K.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#c8442f"/>`).join('');
+ sv.innerHTML=`<g class="ns" data-on="0">${rings(240,160)}<circle cx="240" cy="160" r="16" fill="#c8442f"/></g>
+  <g class="ns" data-on="1">${K.map(([x,y])=>rings(x,y,.8)).join('')}</g>
+  <g class="ns" data-on="2"><g stroke="#c8442f" stroke-width="18" stroke-linecap="round" opacity=".3">${bands}</g><g fill="#c8442f" opacity=".16">${cells}</g>${K.map(([x,y])=>rings(x,y,.35)).join('')}</g>
+  <g class="ns" data-on="3"><g stroke="#e2b93b" stroke-width="18" stroke-linecap="round" opacity=".8">${bands}</g><g fill="#e2b93b" opacity=".45">${cells}</g></g>
+  <g class="ns" data-on="1,2,3">${dots}</g>
+  <g class="ns" data-on="3"><text x="240" y="312" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2b3a" font-family="Work Sans,system-ui,sans-serif">60–67% of the pattern belongs to the group</text></g>`;
+ const C=['Each knot distorts the sheet around it and leaves a ring of stress. This is what one knot does on its own.',
+  'To predict nine knots, stack nine copies of that ring, one per knot. This is the pattern you would get if each knot acted alone.',
+  'The real pattern, computed with all nine in place. The sheet between the knots has to answer to all of them at once, so the stress gathers into shared bands linking them.',
+  'Subtract the prediction (step 2) from the real pattern (step 3). What is left, in gold, belongs only to the group: about 67% of the squeezing stress and 60% of the shearing stress. Yet the total energy matches the added-up prediction within 2%: the group rearranges the stress far more than it adds to it.'];
+ let st=0,auto=!reduce,vis=false,tm=null;
+ function set(v){st=v;sv.querySelectorAll('.ns').forEach(g=>g.style.opacity=g.dataset.on.split(',').includes(String(v))?1:0);cap.textContent=C[v];
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));}
+ seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;clearInterval(tm);set(+b.dataset.v);});
+ set(0);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&auto&&!tm)tm=setInterval(()=>{if(auto&&vis)set((st+1)%4);},5200);}).observe(sv);}}
+
+// ---------- hypothesis: flat, stressed, seen as 3D ----------
+{const lines=f=>{let s='';for(let r=0;r<7;r++){const t=r/6;let d='';for(let k=0;k<=40;k++){const u=k/40,x=20+u*150+t*40,y=60+t*80;const [dx,dy]=f(u,t);d+=(k?'L':'M')+(x+dx).toFixed(1)+' '+(y+dy).toFixed(1);}s+=`<path d="${d}" fill="none" stroke="#2f5d62" stroke-width="2"/>`;}
+  for(let c=0;c<9;c++){const u=c/8;let d='';for(let k=0;k<=24;k++){const t=k/24,x=20+u*150+t*40,y=60+t*80;const [dx,dy]=f(u,t);d+=(k?'L':'M')+(x+dx).toFixed(1)+' '+(y+dy).toFixed(1);}s+=`<path d="${d}" fill="none" stroke="#2f5d62" stroke-width="1.2" opacity=".6"/>`;}return s;};
+ const ah=(x1,x2,y)=>{const d=Math.sign(x2-x1);return `<path d="M${x1} ${y}L${x2} ${y}M${x2-8*d} ${y-6}L${x2} ${y}L${x2-8*d} ${y+6}" stroke="#1d2b3a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;};
+ const P=[
+  ['Two-dimensional','A thin fabric with length and width only.',lines(()=>[0,0])],
+  ['Under stress','Stretched, it ripples where it resists the pull.',lines((u,t)=>[0,-7*Math.sin(u*Math.PI*4)*Math.sin(t*Math.PI)])+ah(12,0,100)+ah(218,232,100)],
+  ['Seen as 3D','Its folds rise into what we perceive as depth.',lines((u,t)=>{const g=Math.exp(-((u-.5)**2)/.025-((t-.5)**2)/.06);return [0,-58*g];})+'<circle cx="115" cy="42" r="7" fill="#c8442f"/>']];
+ document.getElementById('steps3').innerHTML=P.map(([b,s,svg])=>`<li><svg viewBox="0 20 240 140" aria-hidden="true">${svg}</svg><div><b>${b}</b><span>${s}</span></div></li>`).join('');}
+
+// ---------- balloon ----------
+{const sv=document.getElementById('bsvg');let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+ const BODY='M200 34C302 34 352 116 352 208C352 306 276 384 212 404L200 408L188 404C124 384 48 306 48 208C48 116 98 34 200 34Z';
+ const dots=[[130,120,20],[205,95,17],[280,130,21],[95,205,18],[170,180,22],[250,200,19],[318,215,16],[135,280,20],[215,272,21],[290,295,17],[175,355,16],[250,362,14],[200,40,10],[75,140,12]];
+ const wr=[];
+ for(const [x,y,R] of dots){const n=4+Math.floor(r()*2);for(let k=0;k<n;k++){const a=k/n*6.283+r()*.8,r1=R+3,r2=R+16+r()*28,bend=(r()-.5)*24;
+   const x1=x+Math.cos(a)*r1,y1=y+Math.sin(a)*r1,x2=x+Math.cos(a)*r2,y2=y+Math.sin(a)*r2,mx=(x1+x2)/2-Math.sin(a)*bend,my=(y1+y2)/2+Math.cos(a)*bend;
+   wr.push(`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);}}
+ for(let k=0;k<44;k++){const x=70+r()*260,y=70+r()*300,a=r()*6.283,l=18+r()*34,b=(r()-.5)*16;
+   wr.push(`M${x.toFixed(1)} ${y.toFixed(1)}q${(Math.cos(a)*l/2-Math.sin(a)*b).toFixed(1)} ${(Math.sin(a)*l/2+Math.cos(a)*b).toFixed(1)} ${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)}`);}
+ const W=wr.join('');
+ const dotF=dots.map(([x,y,R])=>`<circle cx="${x}" cy="${y}" r="${R}"/>`).join('');
+ const dotO=dots.map(([x,y,R],i)=>`<ellipse cx="${x}" cy="${y}" rx="${(R*.92).toFixed(1)}" ry="${(R*.8).toFixed(1)}" transform="rotate(${(i*47)%180} ${x} ${y})"/>`).join('');
+ sv.innerHTML=`<defs><clipPath id="bclip"><path d="${BODY}"/></clipPath>
+  <radialGradient id="bsh" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#3f7b80"/><stop offset=".55" stop-color="#2f5d62"/><stop offset="1" stop-color="#1d3c40"/></radialGradient>
+  <radialGradient id="bhi" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="200" cy="452" rx="80" ry="9" fill="#1d2b3a" opacity=".08"/>
+  <path d="M200 410c-8 14 10 22 0 36s8 18 2 24" fill="none" stroke="#1d2b3a" stroke-width="1.6" opacity=".55"/>
+  <g class="bod" id="bbod">
+   <path d="M190 404L200 422L210 404Z" fill="#24484c"/>
+   <g clip-path="url(#bclip)"><path d="${BODY}" fill="url(#bsh)"/>
+    <g class="st" id="bfresh" fill="#c8442f">${dotF}</g>
+    <g class="st" id="bold" opacity="0"><g fill="#b23c2a">${dotO}</g>
+     <path d="${W}" fill="none" stroke="#0f2427" stroke-width="1.8" stroke-linecap="round" opacity=".38"/>
+     <path d="${W}" fill="none" stroke="#9cc3c4" stroke-width="1.1" stroke-linecap="round" opacity=".45" transform="translate(-1.6 -1.4)"/></g>
+    <ellipse cx="140" cy="110" rx="46" ry="30" fill="url(#bhi)" transform="rotate(-28 140 110)"/></g></g>`;
+ const bod=sv.querySelector('#bbod'),fr=sv.querySelector('#bfresh'),ol=sv.querySelector('#bold'),seg=document.getElementById('bseg');
+ let st=0,auto=!reduce,tm=null;
+ function set(v){st=v;bod.style.transform=v?'scale(.93,.9) translateY(14px)':'none';fr.style.opacity=v?0:1;ol.style.opacity=v?1:0;
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));}
+ seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;clearInterval(tm);set(+b.dataset.v);});
+ if(auto)tm=setInterval(()=>{if(auto)set(st?0:1);},4200);}
+
+// ---------- idea: sheet with ovals and streaming arrows ----------
+{const sv=document.getElementById('isvg');let vis=false,t0=performance.now();
+ const OV=[[-.62,-.45],[-.15,-.55],[.38,-.38],[-.4,.15],[.12,.05],[.6,.2],[-.65,.6],[-.05,.55],[.42,.62]];
+ const AR=[...Array(7)].map((_,i)=>({y:-.75+i*.25,ph:(i*.37)%1}));
+ function draw(now){const t=reduce?1.3:(now-t0)/1000,s=.5-.5*Math.cos(t*1.1),W=162*(1+.33*s),H=110*(1-.2*s),cx=240,cy=160;
+  let h=`<rect x="${cx-W}" y="${cy-H}" width="${2*W}" height="${2*H}" rx="6" fill="#2f5d62"/>`;
+  h+=`<defs><clipPath id="iclip"><rect x="${cx-W}" y="${cy-H}" width="${2*W}" height="${2*H}" rx="6"/></clipPath></defs><g clip-path="url(#iclip)">`;
+  for(const a of AR){const f=((t*.35+a.ph)%1),x=cx-W-40+f*(2*W+80),y=cy+a.y*H,o=Math.sin(Math.PI*f)*.55;
+   h+=`<path d="M${(x-46).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}M${(x-9).toFixed(1)} ${(y-6).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x-9).toFixed(1)} ${(y+6).toFixed(1)}" stroke="#e9f2f2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${o.toFixed(2)}"/>`;}
+  h+='</g>';
+  for(const [u,v] of OV){const x=cx+u*W,y=cy+v*H,rx=17*(1+.1*s),ry=12*(1-.04*s);
+   h+=`<ellipse cx="${x.toFixed(1)}" cy="${(y+4).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#1d3c40" opacity="${(.25+.5*s).toFixed(2)}"/><ellipse cx="${x.toFixed(1)}" cy="${(y-3*s).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#c8442f"/>`;}
+  const ag=(x1,x2)=>{const d=Math.sign(x2-x1);return `<path d="M${x1} ${cy}L${x2} ${cy}M${x2-12*d} ${cy-8}L${x2} ${cy}L${x2-12*d} ${cy+8}" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;};
+  
+  h+=`<path d="M${cx} ${cy-H-40}L${cx} ${cy-H-10}M${cx-7} ${cy-H-20}L${cx} ${cy-H-10}L${cx+7} ${cy-H-20}" stroke="#c8442f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${(.3+.7*s).toFixed(2)}"/><path d="M${cx} ${cy+H+40}L${cx} ${cy+H+10}M${cx-7} ${cy+H+20}L${cx} ${cy+H+10}L${cx+7} ${cy+H+20}" stroke="#c8442f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${(.3+.7*s).toFixed(2)}"/>`;
+  h+=`<path d="M318 34H470M458 26L470 34L458 42" stroke="#1d2b3a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="470" y="20" text-anchor="end" font-size="20" font-weight="600" fill="#1d2b3a" font-family="Work Sans,system-ui,sans-serif">toward the event horizon</text>`;
+  {const y0=cy+H+8,ph=(t*.5)%1,P=(p,sg)=>{const x0=cx+sg*W*.62;return [x0-sg*26*p,y0+58*p];};
+   for(const sgn of [-1,1])for(let k=0;k<2;k++){const f=(ph+k/2)%1,o=Math.sin(Math.PI*f);let d='';
+    for(let q=0;q<=6;q++){const [x,y]=P(Math.max(0,f-.45+q*.45/6),sgn);d+=(q?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+    const [hx,hy]=P(f,sgn),[bx,by]=P(Math.max(0,f-.03),sgn),a=Math.atan2(hy-by,hx-bx);
+    d+=`M${(hx-10*Math.cos(a-.5)).toFixed(1)} ${(hy-10*Math.sin(a-.5)).toFixed(1)}L${hx.toFixed(1)} ${hy.toFixed(1)}L${(hx-10*Math.cos(a+.5)).toFixed(1)} ${(hy-10*Math.sin(a+.5)).toFixed(1)}`;
+    h+=`<path d="${d}" stroke="#e2b93b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${o.toFixed(2)}"/>`;}}
+  sv.innerHTML=h;}
+ function tick(now){if(!vis)return;draw(now);if(!reduce)requestAnimationFrame(tick);}
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(tick);}vis=v;}).observe(sv);
+ draw(performance.now());}
+
+// ---------- hero: 2D dotted sheet ----------
+{const cv=document.getElementById('hero'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,vis=true;
+ const GX=72,GZ=40,KN=[[-.55,-.3],[-.1,.35],[.35,-.15],[.62,.4],[.15,-.62],[-.7,.5]];
+ function size(){DPR=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;}
+ addEventListener('resize',size);size();
+ new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+ const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+ function draw(now){requestAnimationFrame(draw);if(!vis)return;
+  const t=reduce?2.2:now/1000,s=.5-.5*Math.cos(t*.45),dr=sm(.25,.75,s),yaw=reduce?.4:.35+t*.03;
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#05060c';cx.fillRect(0,0,W,H);
+  const sc=Math.min(W*.62,H*1.05),sx=1+.6*s,sz=1-.22*s,cy=H*.42,D=3.2,cY=Math.cos(yaw),sY=Math.sin(yaw);
+  for(let i=0;i<GX;i++)for(let j=0;j<GZ;j++){const u=i/(GX-1)*2-1,v=j/(GZ-1)*2-1;
+   let h=0,k=0;for(const q of KN){const d2=((u-q[0])**2/.012+(v-q[1])**2/.03);const e=Math.exp(-d2);h+=e;if(d2<1)k=1;}
+   const x=u*1.25*sx,z=v*.75*sz,y=h*.32*dr;
+   const X=x*cY-z*sY,Z=x*sY+z*cY;const Y=y*.9-Z*.42,ZZ=Z*.9+y*.42+D;
+   const px=W/2+X*sc/ZZ*2.2,py=cy-Y*sc/ZZ*2.2+H*.06;if(px<-5||px>W+5)continue;
+   const a=Math.min(1,.35+1.2/ZZ*.9);const r=k?1.9:1.2;
+   cx.fillStyle=k?`rgba(255,${140+80*(1-dr)|0},80,${a})`:`rgba(95,212,255,${a*.55})`;
+   cx.fillRect(px-r/2,py-r/2,r,r);}
+  }
+ requestAnimationFrame(draw);}
+
+// ---------- squeeze and stretch ----------
+document.querySelectorAll('.sq:not(.nine)').forEach(el=>{const sv=el.querySelector('svg'),out=el.querySelector('.sqo'),pb=el.querySelector('.sqp'),bar=el.querySelector('.sqbar i'),gv=el.querySelector('.sqgv');
+ let shape=el.dataset.shape,playing=!reduce,vis=false,t0=performance.now(),s=reduce?.8:0,tP=0;const cx=240,cy=166;
+ const arrow=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)}L${x2} ${y2}L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;};
+ function poly(sx,sy){const n=SQS.find(q=>q[0]===shape)[1],R=n===4?78:72,a0=Math.PI/2+Math.PI/n;let p=[];for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n;p.push((cx+R*Math.cos(a)*sx).toFixed(1)+','+(cy+R*Math.sin(a)*sy).toFixed(1));}
+  let hx=0,yt=0,yb=0;for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n;hx=Math.max(hx,Math.abs(R*Math.cos(a)));yt=Math.min(yt,R*Math.sin(a));yb=Math.max(yb,R*Math.sin(a));}return {p:p.join(' '),hx:hx*sx,ht:-yt*sy,hb:yb*sy};}
+ function draw(){const sx=1+.6*s,sy=1-.3*s,dx=1+.12*s,dy=1-.05*s,g=poly(1,1),f=poly(sx,sy);
+  sv.innerHTML=`<polygon points="${g.p}" fill="none" stroke="#1d2b3a" stroke-width="1.5" stroke-dasharray="5 5" opacity=".45"/>
+  <polygon points="${f.p}" fill="#2f5d62"/><ellipse cx="${cx}" cy="${cy}" rx="${(15*dx).toFixed(1)}" ry="${(15*dy).toFixed(1)}" fill="rgb(${200+55*s|0},${68-50*s|0},${47-30*s|0})"/><path d="M${(cx-15*dx).toFixed(1)} ${cy}Q${cx} ${(cy-14*s).toFixed(1)} ${(cx+15*dx).toFixed(1)} ${cy}M${cx} ${(cy-15*dy).toFixed(1)}Q${(cx+12*s).toFixed(1)} ${cy} ${cx} ${(cy+15*dy).toFixed(1)}" stroke="#fff4ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  ${arrow(cx-f.hx-12,cy,cx-f.hx-12-34-30*s,cy,'#2f5d62')}${arrow(cx+f.hx+12,cy,cx+f.hx+12+34+30*s,cy,'#2f5d62')}
+  ${arrow(cx,cy-f.ht-58,cx,cy-f.ht-10,'#c8442f')}${arrow(cx,cy+f.hb+58,cx,cy+f.hb+10,'#c8442f')}
+  <text x="6" y="${cy-16}" fill="#2f5d62" font-weight="600" font-size="20">accommodation</text><text x="474" y="${cy-16}" text-anchor="end" fill="#2f5d62" font-weight="600" font-size="20">accommodation</text>
+  <text x="${cx+14}" y="${(cy-f.ht-34).toFixed(1)}" fill="#c8442f" font-weight="600" font-size="20">consolidation</text><text x="${cx+14}" y="${(cy+f.hb+42).toFixed(1)}" fill="#c8442f" font-weight="600" font-size="20">consolidation</text>`;
+  const KF={3:1,4:.82,5:.72,6:.66,8:.61,64:.58}[SQS.find(q=>q[0]===shape)[1]],v=s*KF;bar.style.width=(v*100).toFixed(0)+'%';gv.textContent=(v<.05?'none':v<.35?'low':v<.65?'moderate':'high')+' \u00b7 '+{1:'highest of the six',.82:'second highest',.72:'middle',.66:'lower',.61:'second lowest',.58:'lowest of the six'}[KF];
+  out.textContent=`Length ${sx.toFixed(2)}× · Width ${sy.toFixed(2)}× · Dot ${dx.toFixed(2)}×`;}
+ function tick(now){if(!vis)return;if(playing){const T=((now-t0)/5200)%1;s=.5-.5*Math.cos(T*2*Math.PI);draw();}requestAnimationFrame(tick);}
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(tick);}vis=v;}).observe(el);
+ pb.onclick=()=>{playing=!playing;if(playing)t0=performance.now()-Math.acos(1-2*s)/(2*Math.PI)*5200;pb.textContent=playing?'Pause':'Play';};
+ if(reduce)pb.textContent='Play';
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shape=b.dataset.n;el.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+ draw();});
+
+// ---------- holorheph: endless zoom into nested folds ----------
+{const sv=document.getElementById('hsvg');let vis=false;const N=9,K=6;
+ const ring=(r,ph,o)=>{let d='';for(let k=0;k<=96;k++){const a=k/96*TAU,rr=r*(1+.07*Math.sin(K*a+ph)+.03*Math.sin(2*K*a-ph*1.7));d+=(k?'L':'M')+(rr*Math.cos(a)).toFixed(1)+' '+(rr*Math.sin(a)).toFixed(1);}
+  return `<path d="${d}Z" fill="none" stroke="${o.c}" stroke-width="${o.w}" opacity="${o.a}"/>`;};
+ const pockets=(r,ph,a)=>{let h='';for(let j=0;j<K;j++){const t=j/K*TAU+ph*.15,x=r*.62*Math.cos(t),y=r*.62*Math.sin(t),q=r*.16;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" fill="none" stroke="#e2b93b" stroke-width="1" opacity="${(a*.6).toFixed(2)}"/>`;}return h;};
+ function draw(t){const z=(t*.08)%1;let h='';
+  for(let i=0;i<N;i++){const r=320*Math.pow(.55,i-z);if(r<2)break;const f=Math.min(1,r/12)*Math.min(1,(420-r)/200);if(f<=0)continue;
+   const ph=(i+Math.floor(t*.08))*1.3+t*.2;h+=ring(r,ph,{c:(i+Math.floor(t*.08))%2?'#5fd4ff':'#9c6bff',w:1.4,a:(.7*f).toFixed(2)})+pockets(r,ph,f);}
+  sv.innerHTML=h;}
+ function tick(now){if(!vis)return;draw(now/1000);requestAnimationFrame(tick);}
+ draw(3);
+ if(!reduce)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(tick);}vis=v;}).observe(sv);}
+
+// ---------- shared 3D lab ----------
+let THREEok=false;const labs=[...document.querySelectorAll('.lab')];
+function initLab(){if(!window.THREE)return;THREEok=true;
+ const canvas=document.createElement('canvas');
+ const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xf7f4ec);
+ const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+ scene.add(new THREE.HemisphereLight(0xffffff,0xd9cfb8,.8));const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(6,12,7);scene.add(sun);
+ const NX=84,NZ=46,HX=6,HZ=3.6;const geo=new THREE.PlaneGeometry(1,1,NX,NZ);const P=geo.attributes.position;
+ const base=[];for(let i=0;i<P.count;i++)base.push([P.getX(i)*2,P.getY(i)*2]);
+ geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(P.count*3),3));
+ const sheet=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.75,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+ const wire=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x1d2b3a,wireframe:true,transparent:true,opacity:.18}));scene.add(sheet,wire);
+ const TB=[[[6.25,9.71,7.86],0xe2b93b,[3,4,3]],[[6.60,4.68,8.60],0x3b5368,[4,3,4]],[[4.41,4.57,6.09],0x1d2b3a,[6,6,6]],[[3.93,6.14,6.84],0xc8442f,[3,6,4]]];
+ const nest=new THREE.Group();scene.add(nest);
+ nest.scale.setScalar(1.5);TB.forEach((r,i)=>{if(i!==3)return;const gx=0;r[0].forEach((v,j)=>{const rad=[.5,.95,1.4][j],h=v*.5;
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,h,r[2][j]),new THREE.MeshStandardMaterial({color:r[1],roughness:.55,transparent:true,opacity:[1,.85,.7][j]}));m.position.set(gx,h/2-2.4,0);nest.add(m);});});
+ const TABLE={long:{4:.49215,6:.29023,8:.21541},tra:{4:-.14368,6:-.03347,8:-.00331}};
+ const col=new THREE.Color(),cA=new THREE.Color(0x2f5d62),cB=new THREE.Color(0xe9e2d0),cC=new THREE.Color(0xc8442f),cD=new THREE.Color(0x8f1f12),cG=new THREE.Color(0xf0a090);
+ const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+ const S={el:null,mode:'cons',s:0,maxS:0,auto:true,t0:0,mat:'elastic',orient:'long',sep:4,yaw:0,vis:false};
+ const q=sel=>S.el.querySelector(sel);
+ function cons(){if(S.mode!=='pair')return [[0,0]];const d=S.sep/8*.5+.08;return S.orient==='long'?[[-d,0],[d,0]]:[[0,-d*1.2],[0,d*1.2]];}
+ function attach(el){if(S.el===el)return;S.el=el;S.mode=el.dataset.mode;const v=el.querySelector('.view');v.querySelector('.wait')?.remove();v.appendChild(canvas);
+  S.auto=true;S.t0=performance.now();S.s=0;S.maxS=0;S.yaw=0;sheet.visible=wire.visible=S.mode!=='nest';nest.visible=S.mode==='nest';size();}
+ labs.forEach(el=>{const sl=el.querySelector('.s');
+  if(sl)sl.addEventListener('input',e=>{attach(el);S.auto=false;S.s=+e.target.value;S.maxS=Math.max(S.maxS,S.s);});
+  el.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;attach(el);
+   g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=g.dataset.k,v=b.dataset.v;
+   if(k==='mode'){S.mat=v;S.maxS=0;S.auto=true;S.t0=performance.now();}if(k==='orient')S.orient=v;if(k==='sep')S.sep=+v;}));
+  const view=el.querySelector('.view');let px=null;
+  view.addEventListener('pointerdown',e=>{attach(el);px=e.clientX;});
+  view.addEventListener('pointermove',e=>{if(px===null)return;S.yaw+=(e.clientX-px)*.008;px=e.clientX;});
+  addEventListener('pointerup',()=>px=null);view.addEventListener('pointercancel',()=>px=null);});
+ const io=new IntersectionObserver(es=>{let best=null,br=0;labs.forEach(el=>{const r=el.getBoundingClientRect();const v=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));if(v>br){br=v;best=el;}});
+  S.vis=br>40;if(best&&S.vis)attach(best);},{threshold:[0,.25,.5,.75,1]});labs.forEach(el=>io.observe(el));
+ function size(){if(!S.el)return;const v=S.el.querySelector('.view'),w=v.clientWidth,h=v.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ addEventListener('resize',size);
+ function frame(now){requestAnimationFrame(frame);if(!S.vis||!S.el)return;
+  const m=S.mode;
+  if(S.auto&&m!=='nest'){if(m==='pair')S.s=.9;else{const T=((now-S.t0)/1000)%9/9;S.s=T<.5?T*2:(1-T)*2;}S.maxS=Math.max(S.maxS,S.s);const sl=q('.s');if(sl)sl.value=S.s;}
+  const d=Math.max(14,13.5*(1.35/cam.aspect)),yaw=S.yaw+(reduce||m!=='nest'?0:now*.0003);
+  cam.position.set(Math.sin(yaw)*d,d*.72,Math.cos(yaw)*d);cam.lookAt(0,.5,0);
+  const rd=q('.read');let h='';const chip=(a,b)=>h+=`<div class="chip">${a}<b>${b}</b></div>`;
+  if(m==='nest'){chip('Core','3.93%');chip('Middle','6.14%');chip('Outside','6.84%');rd.innerHTML=h;R.render(scene,cam);return;}
+  const s=S.s,sx=1+s,sz=1-.45*s,ex=2.5;q('.sv').textContent=(s*100|0)+'%';
+  let drive=0;if(m==='buck'||m==='pair')drive=sm(.12,.55,s);
+  if(m==='pers'){const el=sm(.12,.55,s);drive=S.mat==='yield'?Math.max(el,.7*sm(.12,.55,S.maxS)):el;}
+  const hMax=3.2,tra=m==='pair'&&S.orient==='tra',C=cons();let pk=0;
+  for(let i=0;i<P.count;i++){const u=base[i][0],v=base[i][1],wx=u*HX,wz=v*HZ;let hh=0,inD=0,between=0;
+   for(const c of C){const dx=wx-c[0]*HX,dz=wz-c[1]*HZ,rx=.9*sx,rz=.9*sz,qq=dx*dx/(rx*rx)+dz*dz/(rz*rz);hh+=Math.exp(-qq/(tra?1.1:.75));if(qq<1)inD=1;}
+   if(m==='pair'){const a=C[0],b=C[1],ax=a[0]*HX,az=a[1]*HZ,bx=b[0]*HX,bz=b[1]*HZ,dd=Math.hypot(bx-ax,bz-az);
+    const t=Math.max(0,Math.min(1,((wx-ax)*(bx-ax)+(wz-az)*(bz-az))/(dd*dd))),px=ax+t*(bx-ax),pz=az+t*(bz-az),ds=Math.hypot(wx-px,wz-pz);
+    const ridge=Math.exp(-ds*ds/(.25*sx*sx*(tra?1:.25)));if(tra)hh=Math.max(hh,.95*ridge);else between=Math.exp(-(wx*wx+0)/(.36)-wz*wz/1.2);}
+   let y=hh*drive*hMax*(tra?.8:1);if(y>pk)pk=y;P.setXYZ(i,wx*sx,y,wz*sz);
+   const st=Math.min(1,s*1.1);col.copy(cB);if(st>.02)col.lerp(cC,.45*st*(.4+.6*Math.abs(u)));
+   if(m==='cons')col.copy(cB).lerp(cA,.5*st);
+   if(inD)col.copy(cC).lerp(cD,Math.min(1,y/hMax)*.7);
+   if(between>.05&&m==='pair'&&!tra)col.lerp(cG,Math.min(.85,between*drive*1.2));
+   if(tra&&hh>.2&&!inD)col.lerp(cA,.5);
+   geo.attributes.color.setXYZ(i,col.r,col.g,col.b);}
+  P.needsUpdate=true;geo.attributes.color.needsUpdate=true;geo.computeVertexNormals();
+  if(m==='cons'){chip('Length',sx.toFixed(2)+'×');chip('Width',sz.toFixed(2)+'×');chip('Patch',(sx/sz).toFixed(1)+' : 1 oval');}
+  if(m==='buck'){chip('Dome height',pk.toFixed(1));chip('State',s<.12?'flat':s<.55?'buckling…':'out of the plane');}
+  if(m==='pers'){chip('Bump now',pk.toFixed(1));chip('Sheet',S.mat==='yield'?'keeps a pocket':'returns flat');chip('Energy growth, strain 1→2',S.mat==='yield'?'1.37×':'5.5×');}
+  if(m==='pair'){const v=TABLE[S.orient][S.sep];chip('Interaction energy',(v>0?'+':'−')+Math.abs(v).toFixed(3));chip('Reading',v>0?'a cost: stay apart':'a saving: draw together');}
+  rd.innerHTML=h;R.render(scene,cam);}
+ requestAnimationFrame(frame);}
+
+// ---------- finale: the sheet becomes a world ----------
+function initFin(){if(!window.THREE)return;
+ const sec=document.getElementById('world'),cv=document.getElementById('fin');
+ const N=innerWidth<600?9600:13500;
+ const STOPS=[[95,212,255],[156,107,255],[255,179,71],[255,93,143],[95,212,255]];
+ function pc(p,out,i){p=((p%1)+1)%1;const f=p*4,k=Math.floor(f),t=f-k,a=STOPS[k],b=STOPS[k+1];for(let j=0;j<3;j++)out[i*3+j]=(a[j]+(b[j]-a[j])*t)/255;}
+ function fit(P,target=2.3){let cx=0,cy=0,cz=0;for(let i=0;i<N;i++){cx+=P[i*3];cy+=P[i*3+1];cz+=P[i*3+2];}cx/=N;cy/=N;cz/=N;let m=0;
+  for(let i=0;i<N;i++){P[i*3]-=cx;P[i*3+1]-=cy;P[i*3+2]-=cz;const r=Math.hypot(P[i*3],P[i*3+1],P[i*3+2]);if(r>m)m=r;}const s=target/m;for(let i=0;i<N*3;i++)P[i]*=s;return P;}
+ const mk=()=>({P:new Float32Array(N*3),H:new Float32Array(N)});
+ const side=Math.ceil(Math.sqrt(N)),L=6,FY=-1.1,KR=.62;
+ const knots=[[-1.6,-1.2],[0.3,-1.7],[1.8,-0.6],[-0.4,0.2],[1.2,1.4],[-1.9,1.1],[0.1,2.1],[2.2,-2.1],[-2.3,-2.4]];
+ function sheet(domed){const o=mk();for(let i=0;i<N;i++){const x=((i%side)/(side-1)-.5)*L,z=(Math.floor(i/side)/(side-1)-.5)*L;let y=0,h=.04+.08*rnd();
+   for(const [kx,kz] of knots){const d=Math.hypot(x-kx,z-kz);if(d<KR){h=.5+.12*d/KR;if(domed)y=Math.max(y,.75*Math.cos(Math.PI*d/(2*KR))**2);}else if(domed&&d<KR*1.7)y=Math.max(y,-.08*Math.sin(Math.PI*(d-KR)/(.7*KR)));}
+   o.P[i*3]=x;o.P[i*3+1]=y+FY;o.P[i*3+2]=z;o.H[i]=h;}return o;}
+ function romanesco(){const o=mk();let n=0;const put=(x,y,z,h)=>{if(n<N){o.P[n*3]=x;o.P[n*3+1]=y;o.P[n*3+2]=z;o.H[n]=h;n++;}};
+  function basis(a){const t=Math.abs(a[1])<.9?[0,1,0]:[1,0,0];let u=[a[1]*t[2]-a[2]*t[1],a[2]*t[0]-a[0]*t[2],a[0]*t[1]-a[1]*t[0]];const m=Math.hypot(...u);u=u.map(v=>v/m);
+   return [u,[a[1]*u[2]-a[2]*u[1],a[2]*u[0]-a[0]*u[2],a[0]*u[1]-a[1]*u[0]]];}
+  function dome(c,a,h,rad,depth,count,hue){const [u,v]=basis(a);const pt=(s,t)=>{const e=[0,1,2].map(j=>u[j]*Math.cos(t)+v[j]*Math.sin(t));return {p:[0,1,2].map(j=>c[j]+a[j]*h*(1-s*s)+e[j]*rad*s),e};};
+   const own=depth?Math.floor(count*.3):count;for(let k=0;k<own;k++){const {p}=pt(Math.sqrt(rnd()),rnd()*TAU);put(p[0],p[1],p[2],hue+.04*rnd());}
+   if(!depth)return;const K=9,rest=count-own;
+   for(let j=0;j<K;j++){const s=Math.sqrt((j+.6)/K)*.9,t=j*2.39996;const {p,e}=pt(s,t);let na=[0,1,2].map(i=>a[i]+e[i]*2*h*s/rad*.55);const m=Math.hypot(...na);na=na.map(x=>x/m);
+    dome(p,na,h*.34*(1-.3*s),rad*.3,depth-1,Math.floor(rest/K),hue+.22);}}
+  dome([0,0,0],[0,1,0],2.2,2,2,N,.02);const n0=n;while(n<N){const j=Math.floor(rnd()*n0);put(o.P[j*3],o.P[j*3+1],o.P[j*3+2],o.H[j]);}fit(o.P);return o;}
+ function crumpled(){const o=mk();const W=[...Array(7)].map(()=>{const d=[rnd()-.5,rnd()-.5,rnd()-.5],m=Math.hypot(...d);return {d:d.map(x=>x/m),f:2+rnd()*4,p:rnd()*TAU,a:.05+rnd()*.07};});
+  const Mi=Math.floor(N*.3);for(let i=0;i<N;i++){const inner=i<Mi,k=inner?i:i-Mi,M=inner?Mi:N-Mi;const yy=1-2*(k+.5)/M,rr=Math.sqrt(1-yy*yy),th=k*2.39996,d=[rr*Math.cos(th),yy,rr*Math.sin(th)];
+   let f=0;for(const w of W)f+=w.a*Math.abs(Math.sin(w.f*(w.d[0]*d[0]+w.d[1]*d[1]+w.d[2]*d[2])+w.p));const R=(inner?.55:1)*(1+f-.1);for(let j=0;j<3;j++)o.P[i*3+j]=d[j]*R;o.H[i]=(inner?.55:.08)+f*1.6;}
+  fit(o.P);return o;}
+ function budding(){const o=mk();for(let i=0;i<N;i++){const q=i/N,t=rnd()*TAU;let x,y,z,h;
+   if(q<.28){const r=1.25+Math.sqrt(rnd())*1.5;x=r*Math.cos(t);z=r*Math.sin(t);y=-.05*Math.exp(-(r-1.25)*2);h=.03+.05*rnd();}
+   else if(q<.66){const cy=.35,R=1.2;let yy;do{yy=-1+2*rnd();}while(cy+R*yy<-.02||cy+R*yy>1.45);const rr=Math.sqrt(1-yy*yy)*R;x=rr*Math.cos(t);z=rr*Math.sin(t);y=cy+R*yy;h=.25+.06*rnd();}
+   else if(q<.74){y=1.4+rnd()*.5;const rr=.3-.1*Math.sin(Math.PI*(y-1.4)/.5);x=rr*Math.cos(t);z=rr*Math.sin(t);h=.42;}
+   else{const cy=2.45,R=.62;let yy;do{yy=-1+2*rnd();}while(cy+R*yy<1.88);const rr=Math.sqrt(1-yy*yy)*R;x=rr*Math.cos(t);z=rr*Math.sin(t);y=cy+R*yy;h=.62+.08*rnd();}
+   o.P[i*3]=x;o.P[i*3+1]=y;o.P[i*3+2]=z;o.H[i]=h;}fit(o.P,2.4);return o;}
+ const SH=[{k:'rom',n:'Romanesco',c:'The sheet gathers into domes on domes on domes: pockets within pockets.',g:romanesco},
+  {k:'crum',n:'Crumpled',c:'It gathers and folds in on itself until it reads as a solid.',g:crumpled},
+  {k:'bud',n:'Budding',c:'A dome rises out of the sheet and pinches off into a bubble of its own.',g:budding}];
+ const byR=[...Array(N)].map((_,i)=>{const x=((i%side)/(side-1)-.5)*L,z=(Math.floor(i/side)/(side-1)-.5)*L;return {i,r:Math.hypot(x,z),x,z};}).sort((a,b)=>a.r-b.r);
+ function compose(raw){const o=mk();o.K=new Float32Array(N);const Ms=Math.round(N*.62),sp=[];let ymin=1e9;
+  for(let k=0;k<Ms;k++){const j=Math.floor(k*N/Ms),p=[raw.P[j*3]*.85,raw.P[j*3+1]*.85,raw.P[j*3+2]*.85];ymin=Math.min(ymin,p[1]);sp.push({p,h:raw.H[j]});}
+  let r0=.3;for(const s of sp){s.p[1]+=FY-ymin;s.r=Math.hypot(s.p[0],s.p[2]);if(s.p[1]<FY+.25)r0=Math.max(r0,s.r);}sp.sort((a,b)=>a.r-b.r);r0+=.15;const rc=byR[Ms-1].r;
+  for(let k=0;k<N;k++){const g=byR[k],i=g.i;if(k<Ms){const s=sp[k];o.P[i*3]=s.p[0];o.P[i*3+1]=s.p[1];o.P[i*3+2]=s.p[2];o.H[i]=s.h;}
+   else{const rr=r0+(g.r-rc)*1.6,a=Math.atan2(g.z,g.x);o.P[i*3]=rr*Math.cos(a);o.P[i*3+1]=FY;o.P[i*3+2]=rr*Math.sin(a);const band=rr<r0+.4&&rnd()<.6;o.H[i]=band?.5+.08*rnd():.02+.06*rnd();o.K[i]=band?2:1;}}
+  return o;}
+ const cache={},get=s=>cache[s.k]||(cache[s.k]=compose(s.g()));
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:false});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x05060c,1);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100),geo=new THREE.BufferGeometry();
+ const pos=new Float32Array(N*3),col=new Float32Array(N*3),hue=new Float32Array(N),kind=new Float32Array(N),seed=new Float32Array(N).map(()=>rnd()),delay=new Float32Array(N);
+ geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setAttribute('kind',new THREE.BufferAttribute(kind,1));geo.setAttribute('seed',new THREE.BufferAttribute(seed,1));
+ const U={uSize:{value:.06},uScale:{value:600},uCut:{value:0},uCz:{value:-9},uT:{value:0},uFlow:{value:0}};
+ const VS=`attribute vec3 color;attribute float kind,seed;varying vec3 vC;varying float vK;uniform float uSize,uScale,uCut,uCz,uT,uFlow;
+  void main(){vec3 p=position;float fade=1.;vec2 d=normalize(p.xz+1e-4);
+  if(kind>.5&&kind<1.5){float f=fract(uT*.04+seed);p.xz+=d*f*.7*uFlow;fade=mix(1.,sin(3.1416*f)*1.2,uFlow);}
+  else if(kind>1.5){float f=fract(uT*.07+seed);p.xz-=d*f*.6*uFlow;p.y+=f*f*f*.35*uFlow;fade=mix(1.,sin(3.1416*f)*1.4,uFlow);}
+  vec4 mv=modelViewMatrix*vec4(p,1.);vC=color*fade;vK=(uCut>.5&&mv.z>uCz)?0.:1.;gl_PointSize=uSize*uScale/(-mv.z);gl_Position=projectionMatrix*mv;}`;
+ const FS=`varying vec3 vC;varying float vK;void main(){if(vK<.5)discard;float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4(vC*a*.42,a);}`;
+ const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+ const grp=new THREE.Group();grp.add(new THREE.Points(geo,mat));scene.add(grp);
+ const ND=innerWidth<600?3000:5000,dg=new THREE.BufferGeometry(),dp=new Float32Array(ND*3),dc=new Float32Array(ND*3);
+ for(let i=0;i<ND;i++){const r=2.6+Math.pow(rnd(),.6)*9,u=rnd()*2-1,t=rnd()*TAU,s=Math.sqrt(1-u*u);dp[i*3]=r*s*Math.cos(t);dp[i*3+1]=r*u;dp[i*3+2]=r*s*Math.sin(t);pc(rnd(),dc,i);const f=.25+.5*rnd();for(let j=0;j<3;j++)dc[i*3+j]*=f;}
+ dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('color',new THREE.BufferAttribute(dc,3));dg.setAttribute('kind',new THREE.BufferAttribute(new Float32Array(ND),1));dg.setAttribute('seed',new THREE.BufferAttribute(new Float32Array(ND),1));
+ const dust=new THREE.Points(dg,new THREE.ShaderMaterial({uniforms:{uSize:{value:.045},uScale:U.uScale,uCut:{value:0},uCz:U.uCz,uT:U.uT,uFlow:{value:0}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(dust);
+ const cap=document.getElementById('cap'),hint=document.getElementById('hint'),shapes=document.getElementById('shapes'),cutB=document.getElementById('cut');
+ let yaw=.5,pitch=.55,dist=9,from=null,to=null,t0=0,dur=1,onDone=null,flowT=0,cur=SH[0],seq=0,vis=false,started=false,idle=0;
+ const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+ function setNow(s){pos.set(s.P);hue.set(s.H);for(let i=0;i<N;i++)pc(s.H[i],col,i);geo.attributes.position.needsUpdate=geo.attributes.color.needsUpdate=true;}
+ function morph(s,d,cb){from={P:pos.slice(),H:hue.slice()};to=s;t0=performance.now();dur=d;flowT=0;hint.style.opacity=0;
+  for(let i=0;i<N;i++)delay[i]=s.K?.33*Math.min(1,Math.max(0,(s.P[i*3+1]-FY)/3.2))+.02*rnd():rnd()*.35;
+  onDone=()=>{kind.set(s.K||new Float32Array(N));geo.attributes.kind.needsUpdate=true;U.uFlow.value=0;if(s.K){flowT=1;hint.style.opacity=1;}cb&&cb();};}
+ function size(){const w=sec.clientWidth,h=sec.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.uScale.value=h*R.getPixelRatio()/(2*Math.tan(cam.fov*Math.PI/360));dist=w<600?11.5:9;}
+ addEventListener('resize',size);size();
+ let px=null;cv.addEventListener('pointerdown',e=>{px=e.clientX;idle=performance.now();});
+ cv.addEventListener('pointermove',e=>{if(px===null)return;yaw+=(e.clientX-px)*.006;px=e.clientX;idle=performance.now();});
+ addEventListener('pointerup',()=>px=null);cv.addEventListener('pointercancel',()=>px=null);
+ function say(t){cap.style.opacity=0;setTimeout(()=>{cap.textContent=t+(U.uCut.value?' Cut open, it is haze and hollows all the way in.':'');cap.style.opacity=1;},350);}
+ shapes.innerHTML=SH.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${s.n}</button>`).join('');
+ shapes.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=SH[+b.dataset.i];const my=++seq;started=true;
+  shapes.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Back into the sheet…');
+  morph(sheet(false),1500,()=>setTimeout(()=>{if(my!==seq)return;morph(get(cur),3000);say(cur.c);},250));});
+ cutB.onclick=()=>{U.uCut.value=U.uCut.value?0:1;cutB.setAttribute('aria-pressed',!!U.uCut.value);cutB.textContent=U.uCut.value?'Close it up':'Cut it open';say(cur.c);};
+ function play(){const my=++seq;started=true;const D=sheet(true);setNow(sheet(false));pitch=.55;say('A flat, stretchable sheet with tougher knots woven in.');
+  setTimeout(()=>{if(my!==seq)return;say('Stretch it, and the knots can’t keep up: they bulge out of the plane.');morph(D,2200,()=>
+   setTimeout(()=>{if(my!==seq)return;morph(get(cur),3200);say(cur.c);},1500));},1600);}
+ document.getElementById('replay').onclick=play;
+ setNow(sheet(false));
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started&&es[0].intersectionRatio>.35)play();},{threshold:[0,.35,.6]}).observe(sec);
+ function frame(now){requestAnimationFrame(frame);if(!vis)return;
+  if(to){const g=Math.min(1,(now-t0)/dur);for(let i=0;i<N;i++){const u=ease(Math.max(0,Math.min(1,(g-delay[i])/.65)));
+    for(let j=0;j<3;j++)pos[i*3+j]=from.P[i*3+j]+(to.P[i*3+j]-from.P[i*3+j])*u;hue[i]=from.H[i]+(to.H[i]-from.H[i])*u;pc(hue[i],col,i);}
+   geo.attributes.position.needsUpdate=geo.attributes.color.needsUpdate=true;if(g>=1){const cb=onDone;to=null;onDone=null;cb&&cb();}}
+  U.uT.value=reduce?0:now/1000;U.uFlow.value+=(flowT-U.uFlow.value)*(flowT?.015:.1);
+  if(!reduce&&now-idle>2500)yaw+=.0025;grp.scale.setScalar(1+(reduce?0:.015*Math.sin(now/900)));
+  if(!reduce){dust.rotation.y=now*.00002;dust.rotation.x=Math.sin(now/7000)*.1;}
+  cam.position.set(dist*Math.cos(pitch)*Math.sin(yaw),dist*Math.sin(pitch),dist*Math.cos(pitch)*Math.cos(yaw));cam.lookAt(0,.3,0);U.uCz.value=-dist;R.render(scene,cam);}
+ requestAnimationFrame(frame);}
+
+// three.js loads after first paint
+const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+sc.onload=()=>{try{initLab();}catch(e){console.error(e);}try{initFin();}catch(e){console.error(e);}};
+sc.onerror=()=>document.querySelectorAll('.wait').forEach(w=>w.textContent='3D could not load here.');
+document.body.appendChild(sc);
+}
+</script>
+<script>
+// visit logging: time on page and interaction, sent to the author's Apps Script sheet on leave
+(() => {
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwU6LV41rrbbRiBnw6jvKNZZhCvbJspd2CKLUIov1TqQsRmZVSRFAzLrkYXcvWQ9TY3/exec';
+  const start = Date.now();
+  let interacted = false;
+  const flag = () => { interacted = true; };
+  ['pointerdown', 'wheel', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, flag, { once: true, passive: true }));
+  let sent = false;
+  const send = () => {
+    if (sent) return;
+    sent = true;
+    const body = JSON.stringify({ page: '/stretched-sheet', ms: Date.now() - start, interacted, ref: document.referrer || '', ts: new Date().toISOString(), screen: screen.width + 'x' + screen.height });
+    try {
+      const queued = navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+      if (!queued) fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {});
+    } catch (e) {}
+  };
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); });
+  addEventListener('pagehide', send);
+})();
+</script>
+
+
+
+
+
+
+
+</body></html>
